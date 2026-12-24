@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Audio samples for DAIEN-TTS. Compare speech synthesis from clean, noisy and reverberant prompts, adjust guidance conditions and listen to paired ablations.">
+  <title>DAIEN-TTS (Journal)</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/player.js"></script>
+</head>
+<body data-root="../">
+<header class="hero-section">
+  <div class="container">
+    <h1 class="publication-title">Towards Real-World Environment-Aware Zero-Shot Text-to-Speech Synthesis via Disentangled Audio Infilling</h1>
+    <div class="authors">
+      <a href="https://yxlu-0102.github.io/" target="_blank" rel="noopener"><b>Ye-Xin Lu</b><sup>1</sup></a>,
+      <span>Hui-Peng Du<sup>1</sup></span>,
+      <a href="https://tonywangx.github.io/" target="_blank" rel="noopener">Xin Wang<sup>2</sup></a>,
+      <span>Yang Ai<sup>1</sup></span>,
+      <a href="https://staff.ustc.edu.cn/~zhling/" target="_blank" rel="noopener">Zhen-Hua Ling<sup>1</sup></a>,
+      <a href="https://nii-yamagishilab.github.io/" target="_blank" rel="noopener">Junichi Yamagishi<sup>2</sup></a>
+    </div>
+    <div class="affiliations">
+      <span><sup>1</sup>University of Science and Technology of China</span>
+      <span aria-hidden="true" class="dot">&nbsp;·&nbsp;</span>
+      <span><sup>2</sup>National Institute of Informatics, Japan</span>
+    </div>
+    <div class="publication-links">
+      <span class="btn pending"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 2l14 16M6 2l11 13M4 15l4-5m4-3 4-5"/></svg>Paper (coming soon)</span>
+      <a class="btn" href="https://yxlu-0102.github.io/DAIEN-TTS/" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 2H4v16h12V7l-5-5v5h5M7 11h6m-6 3h4"/></svg>Conference Version</a>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="abstract-section" aria-labelledby="abstract">
+    <div class="container">
+      <div class="abstract-card">
+        <h2 class="section-heading" id="abstract">Abstract</h2>
+        <p class="abstract-text">Recent zero-shot text-to-speech (TTS) systems achieve remarkable naturalness and speaker similarity but typically require high-quality speaker prompts and either strip away or entangle the acoustic environment with speaker characteristics, limiting their real-world applicability. We present an extended <b>DAIEN-TTS</b>, an environment-aware zero-shot TTS framework that disentangles and jointly models speech, background noise, and reverberation, allowing users to specify timbre and acoustic environment through separate speaker and environment prompts. Built upon the flow-matching-based F5-TTS, it uses a speech-environment separation module to decompose environmental speech into speech, noise, and reverberation components, which are injected into the Diffusion Transformer for environment-aware generation. Training uses simulated data constructed by mixing clean speech with noise and room impulse responses, together with a cross-speaker conditioning strategy that suppresses speaker information leakage from the environment branch. When real-world data are available, the system can be further fine-tuned to bridge the simulated-to-real domain gap. At inference, a triple classifier-free guidance mechanism enables fine-grained control over speech, noise, and reverberation, and a signal-to-noise-ratio adaptation strategy aligns the synthesized speech with the environment prompt. Experiments on simulated and real-world test sets show that DAIEN-TTS generates environmental personalized speech with high naturalness, strong speaker similarity, and faithful noise and reverberation reproduction, while offering controllability beyond prior environment-aware TTS systems.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo-section" id="robust">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Section I</span>
+        <h2 class="section-title" id="robust-title">Environment-Robust Generation</h2>
+        <p class="section-subtitle">Synthesizing clean speech from clean or noisy-reverberant speaker prompts with a silent environment prompt.</p>
+      </div>
+      <div class="group" id="clean">
+        <h3 class="subsection-title" id="clean-title">Clean Speaker Prompt</h3>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="clean-title">
+<table class="demo-table" aria-labelledby="clean-title"><thead><tr><th scope="col">Text</th><th scope="col">Speaker Prompt</th><th scope="col">Ground Truth</th><th scope="col">Vocoder</th><th scope="col">F5-TTS</th><th scope="col">Cascade</th><th scope="col">IDEA-TTS</th><th scope="col">DAIEN-TTS-N</th><th scope="col">DAIEN-TTS-NR</th></tr></thead><tbody>
+<tr><td class="text-cell">The black dog is wearing a blue jacket and playing with a toy.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 1" src="../audio/s27-clean-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 1" src="../audio/s27-clean-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Vocoder, sample 1" src="../audio/s27-clean-vocoder.wav"></audio></td>
+<td><audio controls preload="none" aria-label="F5-TTS, sample 1" src="../audio/s27-clean-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Cascade, sample 1" src="../audio/s27-clean-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="IDEA-TTS, sample 1" src="../audio/s27-clean-idea.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 1" src="../audio/s27-clean-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 1" src="../audio/s27-clean-NR.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">A sweaty drummer feels the music as he drums away.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 2" src="../audio/s10-clean-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 2" src="../audio/s10-clean-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Vocoder, sample 2" src="../audio/s10-clean-vocoder.wav"></audio></td>
+<td><audio controls preload="none" aria-label="F5-TTS, sample 2" src="../audio/s10-clean-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Cascade, sample 2" src="../audio/s10-clean-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="IDEA-TTS, sample 2" src="../audio/s10-clean-idea.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 2" src="../audio/s10-clean-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 2" src="../audio/s10-clean-NR.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">A man with glasses and a beard shaves his beard with a shaver.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 3" src="../audio/s19-clean-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 3" src="../audio/s19-clean-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Vocoder, sample 3" src="../audio/s19-clean-vocoder.wav"></audio></td>
+<td><audio controls preload="none" aria-label="F5-TTS, sample 3" src="../audio/s19-clean-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Cascade, sample 3" src="../audio/s19-clean-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="IDEA-TTS, sample 3" src="../audio/s19-clean-idea.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 3" src="../audio/s19-clean-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 3" src="../audio/s19-clean-NR.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">They are elongated fish, although not as much so as the true eels.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 4" src="../audio/s24-clean-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 4" src="../audio/s24-clean-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Vocoder, sample 4" src="../audio/s24-clean-vocoder.wav"></audio></td>
+<td><audio controls preload="none" aria-label="F5-TTS, sample 4" src="../audio/s24-clean-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Cascade, sample 4" src="../audio/s24-clean-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="IDEA-TTS, sample 4" src="../audio/s24-clean-idea.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 4" src="../audio/s24-clean-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 4" src="../audio/s24-clean-NR.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">All that time the Martians must have been getting ready.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 5" src="../audio/s22-clean-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 5" src="../audio/s22-clean-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Vocoder, sample 5" src="../audio/s22-clean-vocoder.wav"></audio></td>
+<td><audio controls preload="none" aria-label="F5-TTS, sample 5" src="../audio/s22-clean-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Cascade, sample 5" src="../audio/s22-clean-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="IDEA-TTS, sample 5" src="../audio/s22-clean-idea.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 5" src="../audio/s22-clean-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 5" src="../audio/s22-clean-NR.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">She initially joined the leadership of the Women&#x27;s Trade Union League.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 6" src="../audio/s13-clean-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 6" src="../audio/s13-clean-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Vocoder, sample 6" src="../audio/s13-clean-vocoder.wav"></audio></td>
+<td><audio controls preload="none" aria-label="F5-TTS, sample 6" src="../audio/s13-clean-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Cascade, sample 6" src="../audio/s13-clean-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="IDEA-TTS, sample 6" src="../audio/s13-clean-idea.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 6" src="../audio/s13-clean-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 6" src="../audio/s13-clean-NR.wav"></audio></td>
+</tr>
+</tbody></table></div>
+      </div>
+      <div class="group" id="noisy-reverberant">
+        <h3 class="subsection-title" id="noisy-reverberant-title">Simulated Environmental Speaker Prompt</h3>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="noisy-reverberant-title">
+<table class="demo-table" aria-labelledby="noisy-reverberant-title"><thead><tr><th scope="col">Text</th><th scope="col">Speaker Prompt</th><th scope="col">Ground Truth</th><th scope="col">Vocoder</th><th scope="col">F5-TTS</th><th scope="col">Cascade</th><th scope="col">IDEA-TTS</th><th scope="col">DAIEN-TTS-N</th><th scope="col">DAIEN-TTS-NR</th></tr></thead><tbody>
+<tr><td class="text-cell">The black dog is wearing a blue jacket and playing with a toy.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 1" src="../audio/s27-joint-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 1" src="../audio/s27-clean-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Vocoder, sample 1" src="../audio/s27-clean-vocoder.wav"></audio></td>
+<td><audio controls preload="none" aria-label="F5-TTS, sample 1" src="../audio/s27-joint-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Cascade, sample 1" src="../audio/s27-dry-cascade.wav"></audio></td>
+<td><audio controls preload="none" aria-label="IDEA-TTS, sample 1" src="../audio/s27-dry-idea.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 1" src="../audio/s27-dry-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 1" src="../audio/s27-dry-NR.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">A sweaty drummer feels the music as he drums away.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 2" src="../audio/s10-joint-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 2" src="../audio/s10-clean-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Vocoder, sample 2" src="../audio/s10-clean-vocoder.wav"></audio></td>
+<td><audio controls preload="none" aria-label="F5-TTS, sample 2" src="../audio/s10-joint-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Cascade, sample 2" src="../audio/s10-dry-cascade.wav"></audio></td>
+<td><audio controls preload="none" aria-label="IDEA-TTS, sample 2" src="../audio/s10-dry-idea.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 2" src="../audio/s10-dry-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 2" src="../audio/s10-dry-NR.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">A man with glasses and a beard shaves his beard with a shaver.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 3" src="../audio/s19-joint-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 3" src="../audio/s19-clean-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Vocoder, sample 3" src="../audio/s19-clean-vocoder.wav"></audio></td>
+<td><audio controls preload="none" aria-label="F5-TTS, sample 3" src="../audio/s19-joint-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Cascade, sample 3" src="../audio/s19-dry-cascade.wav"></audio></td>
+<td><audio controls preload="none" aria-label="IDEA-TTS, sample 3" src="../audio/s19-dry-idea.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 3" src="../audio/s19-dry-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 3" src="../audio/s19-dry-NR.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">They are elongated fish, although not as much so as the true eels.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 4" src="../audio/s24-joint-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 4" src="../audio/s24-clean-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Vocoder, sample 4" src="../audio/s24-clean-vocoder.wav"></audio></td>
+<td><audio controls preload="none" aria-label="F5-TTS, sample 4" src="../audio/s24-joint-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Cascade, sample 4" src="../audio/s24-dry-cascade.wav"></audio></td>
+<td><audio controls preload="none" aria-label="IDEA-TTS, sample 4" src="../audio/s24-dry-idea.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 4" src="../audio/s24-dry-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 4" src="../audio/s24-dry-NR.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">All that time the Martians must have been getting ready.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 5" src="../audio/s22-joint-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 5" src="../audio/s22-clean-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Vocoder, sample 5" src="../audio/s22-clean-vocoder.wav"></audio></td>
+<td><audio controls preload="none" aria-label="F5-TTS, sample 5" src="../audio/s22-joint-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Cascade, sample 5" src="../audio/s22-dry-cascade.wav"></audio></td>
+<td><audio controls preload="none" aria-label="IDEA-TTS, sample 5" src="../audio/s22-dry-idea.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 5" src="../audio/s22-dry-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 5" src="../audio/s22-dry-NR.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">She initially joined the leadership of the Women&#x27;s Trade Union League.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 6" src="../audio/s13-joint-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 6" src="../audio/s13-clean-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Vocoder, sample 6" src="../audio/s13-clean-vocoder.wav"></audio></td>
+<td><audio controls preload="none" aria-label="F5-TTS, sample 6" src="../audio/s13-joint-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Cascade, sample 6" src="../audio/s13-dry-cascade.wav"></audio></td>
+<td><audio controls preload="none" aria-label="IDEA-TTS, sample 6" src="../audio/s13-dry-idea.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 6" src="../audio/s13-dry-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 6" src="../audio/s13-dry-NR.wav"></audio></td>
+</tr>
+</tbody></table></div>
+      </div>
+    </div>
+  </section>
+  <hr class="divider">
+
+  <section class="demo-section" id="aware">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Section II</span>
+        <h2 class="section-title" id="aware-title">Environment-Aware Generation</h2>
+        <p class="section-subtitle">Synthesizing speech with the voice of the speaker prompt and the background sound and room acoustics of the environment prompt.</p>
+      </div>
+      <div class="group" id="simulated">
+        <h3 class="subsection-title" id="simulated-title">Simulated Environmental Prompts</h3>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="simulated-title">
+<table class="demo-table" aria-labelledby="simulated-title"><thead><tr><th scope="col">Text</th><th scope="col">Speaker Prompt</th><th scope="col">Environment Prompt</th><th scope="col">Ground Truth</th><th scope="col">Vocoder</th><th scope="col">F5-TTS</th><th scope="col">Cascade</th><th scope="col">IDEA-TTS</th><th scope="col">DAIEN-TTS-N</th><th scope="col">DAIEN-TTS-NR</th></tr></thead><tbody>
+<tr><td class="text-cell">The black dog is wearing a blue jacket and playing with a toy.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 1" src="../audio/s27-joint-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 1" src="../audio/s27-joint-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 1" src="../audio/s27-joint-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Vocoder, sample 1" src="../audio/s27-joint-vocoder.wav"></audio></td>
+<td><audio controls preload="none" aria-label="F5-TTS, sample 1" src="../audio/s27-joint-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Cascade, sample 1" src="../audio/s27-joint-cascade.wav"></audio></td>
+<td><audio controls preload="none" aria-label="IDEA-TTS, sample 1" src="../audio/s27-joint-idea.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 1" src="../audio/s27-joint-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 1" src="../audio/s27-joint-NR.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">A sweaty drummer feels the music as he drums away.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 2" src="../audio/s10-joint-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 2" src="../audio/s10-joint-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 2" src="../audio/s10-joint-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Vocoder, sample 2" src="../audio/s10-joint-vocoder.wav"></audio></td>
+<td><audio controls preload="none" aria-label="F5-TTS, sample 2" src="../audio/s10-joint-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Cascade, sample 2" src="../audio/s10-joint-cascade.wav"></audio></td>
+<td><audio controls preload="none" aria-label="IDEA-TTS, sample 2" src="../audio/s10-joint-idea.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 2" src="../audio/s10-joint-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 2" src="../audio/s10-joint-NR.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">A man with glasses and a beard shaves his beard with a shaver.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 3" src="../audio/s19-joint-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 3" src="../audio/s19-joint-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 3" src="../audio/s19-joint-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Vocoder, sample 3" src="../audio/s19-joint-vocoder.wav"></audio></td>
+<td><audio controls preload="none" aria-label="F5-TTS, sample 3" src="../audio/s19-joint-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Cascade, sample 3" src="../audio/s19-joint-cascade.wav"></audio></td>
+<td><audio controls preload="none" aria-label="IDEA-TTS, sample 3" src="../audio/s19-joint-idea.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 3" src="../audio/s19-joint-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 3" src="../audio/s19-joint-NR.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">They are elongated fish, although not as much so as the true eels.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 4" src="../audio/s24-joint-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 4" src="../audio/s24-joint-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 4" src="../audio/s24-joint-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Vocoder, sample 4" src="../audio/s24-joint-vocoder.wav"></audio></td>
+<td><audio controls preload="none" aria-label="F5-TTS, sample 4" src="../audio/s24-joint-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Cascade, sample 4" src="../audio/s24-joint-cascade.wav"></audio></td>
+<td><audio controls preload="none" aria-label="IDEA-TTS, sample 4" src="../audio/s24-joint-idea.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 4" src="../audio/s24-joint-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 4" src="../audio/s24-joint-NR.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">All that time the Martians must have been getting ready.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 5" src="../audio/s22-joint-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 5" src="../audio/s22-joint-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 5" src="../audio/s22-joint-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Vocoder, sample 5" src="../audio/s22-joint-vocoder.wav"></audio></td>
+<td><audio controls preload="none" aria-label="F5-TTS, sample 5" src="../audio/s22-joint-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Cascade, sample 5" src="../audio/s22-joint-cascade.wav"></audio></td>
+<td><audio controls preload="none" aria-label="IDEA-TTS, sample 5" src="../audio/s22-joint-idea.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 5" src="../audio/s22-joint-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 5" src="../audio/s22-joint-NR.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">She initially joined the leadership of the Women&#x27;s Trade Union League.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 6" src="../audio/s13-joint-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 6" src="../audio/s13-joint-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 6" src="../audio/s13-joint-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Vocoder, sample 6" src="../audio/s13-joint-vocoder.wav"></audio></td>
+<td><audio controls preload="none" aria-label="F5-TTS, sample 6" src="../audio/s13-joint-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Cascade, sample 6" src="../audio/s13-joint-cascade.wav"></audio></td>
+<td><audio controls preload="none" aria-label="IDEA-TTS, sample 6" src="../audio/s13-joint-idea.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 6" src="../audio/s13-joint-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 6" src="../audio/s13-joint-NR.wav"></audio></td>
+</tr>
+</tbody></table></div>
+      </div>
+      <div class="group" id="real-world">
+        <h3 class="subsection-title" id="real-world-title">Real-World Environmental Prompts</h3>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="real-world-title">
+<table class="demo-table" aria-labelledby="real-world-title"><thead><tr><th scope="col">Text</th><th scope="col">Speaker Prompt</th><th scope="col">Environment Prompt</th><th scope="col">F5-TTS</th><th scope="col">Cascade</th><th scope="col">IDEA-TTS</th><th scope="col">DAIEN-TTS-N</th><th scope="col">DAIEN-TTS-NR</th><th scope="col">DAIEN-TTS-FT</th></tr></thead><tbody>
+<tr><td class="text-cell">She found the door, but it was locked outside.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 1" src="../audio/t11-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 1" src="../audio/t11-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="F5-TTS, sample 1" src="../audio/t11-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Cascade, sample 1" src="../audio/t11-cascade.wav"></audio></td>
+<td><audio controls preload="none" aria-label="IDEA-TTS, sample 1" src="../audio/t11-idea.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 1" src="../audio/t11-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 1" src="../audio/t11-NR.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-FT, sample 1" src="../audio/t11-FT.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">&quot;Did anyone know that these proofs would be there?&quot;</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 2" src="../audio/t21-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 2" src="../audio/t21-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="F5-TTS, sample 2" src="../audio/t21-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Cascade, sample 2" src="../audio/t21-cascade.wav"></audio></td>
+<td><audio controls preload="none" aria-label="IDEA-TTS, sample 2" src="../audio/t21-idea.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 2" src="../audio/t21-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 2" src="../audio/t21-NR.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-FT, sample 2" src="../audio/t21-FT.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">Mother Carey played the dear old common metre tune, and the voices rang out in Whittier&#x27;s hymn.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 3" src="../audio/t7-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 3" src="../audio/t7-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="F5-TTS, sample 3" src="../audio/t7-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Cascade, sample 3" src="../audio/t7-cascade.wav"></audio></td>
+<td><audio controls preload="none" aria-label="IDEA-TTS, sample 3" src="../audio/t7-idea.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 3" src="../audio/t7-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 3" src="../audio/t7-NR.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-FT, sample 3" src="../audio/t7-FT.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">Alexandra lets you sleep late.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 4" src="../audio/t17-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 4" src="../audio/t17-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="F5-TTS, sample 4" src="../audio/t17-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Cascade, sample 4" src="../audio/t17-cascade.wav"></audio></td>
+<td><audio controls preload="none" aria-label="IDEA-TTS, sample 4" src="../audio/t17-idea.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 4" src="../audio/t17-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 4" src="../audio/t17-NR.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-FT, sample 4" src="../audio/t17-FT.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">A stranger, approaching it, could not help noticing the beauty and fruitfulness of the outlying fields.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 5" src="../audio/t13-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 5" src="../audio/t13-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="F5-TTS, sample 5" src="../audio/t13-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Cascade, sample 5" src="../audio/t13-cascade.wav"></audio></td>
+<td><audio controls preload="none" aria-label="IDEA-TTS, sample 5" src="../audio/t13-idea.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 5" src="../audio/t13-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 5" src="../audio/t13-NR.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-FT, sample 5" src="../audio/t13-FT.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">The ballet began; the effect was more than beautiful.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 6" src="../audio/t22-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 6" src="../audio/t22-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="F5-TTS, sample 6" src="../audio/t22-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Cascade, sample 6" src="../audio/t22-cascade.wav"></audio></td>
+<td><audio controls preload="none" aria-label="IDEA-TTS, sample 6" src="../audio/t22-idea.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 6" src="../audio/t22-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 6" src="../audio/t22-NR.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-FT, sample 6" src="../audio/t22-FT.wav"></audio></td>
+</tr>
+</tbody></table></div>
+      </div>
+    </div>
+  </section>
+  <hr class="divider">
+
+  <section class="demo-section" id="conditions">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Section III</span>
+        <h2 class="section-title" id="conditions-title">Noise and Reverberation</h2>
+        <p class="section-subtitle">The speakers and sentences stay the same across both conditions. Listen for the background between words and the room decay after the last word.</p>
+      </div>
+      <div class="group" id="noise-only">
+        <h3 class="subsection-title" id="noise-only-title">Noise-Only Prompts</h3>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="noise-only-title">
+<table class="demo-table" aria-labelledby="noise-only-title"><thead><tr><th scope="col">Text</th><th scope="col">Speaker Prompt</th><th scope="col">Environment Prompt</th><th scope="col">Ground Truth</th><th scope="col">Vocoder</th><th scope="col">F5-TTS</th><th scope="col">Cascade</th><th scope="col">IDEA-TTS</th><th scope="col">DAIEN-TTS-N</th><th scope="col">DAIEN-TTS-NR</th></tr></thead><tbody>
+<tr><td class="text-cell">The black dog is wearing a blue jacket and playing with a toy.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 1" src="../audio/s27-noisy-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 1" src="../audio/s27-noisy-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 1" src="../audio/s27-noisy-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Vocoder, sample 1" src="../audio/s27-noisy-vocoder.wav"></audio></td>
+<td><audio controls preload="none" aria-label="F5-TTS, sample 1" src="../audio/s27-noisy-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Cascade, sample 1" src="../audio/s27-noisy-cascade.wav"></audio></td>
+<td><audio controls preload="none" aria-label="IDEA-TTS, sample 1" src="../audio/s27-noisy-idea.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 1" src="../audio/s27-noisy-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 1" src="../audio/s27-noisy-NR.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">A sweaty drummer feels the music as he drums away.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 2" src="../audio/s10-noisy-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 2" src="../audio/s10-noisy-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 2" src="../audio/s10-noisy-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Vocoder, sample 2" src="../audio/s10-noisy-vocoder.wav"></audio></td>
+<td><audio controls preload="none" aria-label="F5-TTS, sample 2" src="../audio/s10-noisy-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Cascade, sample 2" src="../audio/s10-noisy-cascade.wav"></audio></td>
+<td><audio controls preload="none" aria-label="IDEA-TTS, sample 2" src="../audio/s10-noisy-idea.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 2" src="../audio/s10-noisy-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 2" src="../audio/s10-noisy-NR.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">A man with glasses and a beard shaves his beard with a shaver.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 3" src="../audio/s19-noisy-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 3" src="../audio/s19-noisy-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 3" src="../audio/s19-noisy-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Vocoder, sample 3" src="../audio/s19-noisy-vocoder.wav"></audio></td>
+<td><audio controls preload="none" aria-label="F5-TTS, sample 3" src="../audio/s19-noisy-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Cascade, sample 3" src="../audio/s19-noisy-cascade.wav"></audio></td>
+<td><audio controls preload="none" aria-label="IDEA-TTS, sample 3" src="../audio/s19-noisy-idea.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 3" src="../audio/s19-noisy-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 3" src="../audio/s19-noisy-NR.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">They are elongated fish, although not as much so as the true eels.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 4" src="../audio/s24-noisy-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 4" src="../audio/s24-noisy-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 4" src="../audio/s24-noisy-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Vocoder, sample 4" src="../audio/s24-noisy-vocoder.wav"></audio></td>
+<td><audio controls preload="none" aria-label="F5-TTS, sample 4" src="../audio/s24-noisy-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Cascade, sample 4" src="../audio/s24-noisy-cascade.wav"></audio></td>
+<td><audio controls preload="none" aria-label="IDEA-TTS, sample 4" src="../audio/s24-noisy-idea.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 4" src="../audio/s24-noisy-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 4" src="../audio/s24-noisy-NR.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">All that time the Martians must have been getting ready.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 5" src="../audio/s22-noisy-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 5" src="../audio/s22-noisy-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 5" src="../audio/s22-noisy-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Vocoder, sample 5" src="../audio/s22-noisy-vocoder.wav"></audio></td>
+<td><audio controls preload="none" aria-label="F5-TTS, sample 5" src="../audio/s22-noisy-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Cascade, sample 5" src="../audio/s22-noisy-cascade.wav"></audio></td>
+<td><audio controls preload="none" aria-label="IDEA-TTS, sample 5" src="../audio/s22-noisy-idea.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 5" src="../audio/s22-noisy-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 5" src="../audio/s22-noisy-NR.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">She initially joined the leadership of the Women&#x27;s Trade Union League.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 6" src="../audio/s13-noisy-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 6" src="../audio/s13-noisy-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 6" src="../audio/s13-noisy-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Vocoder, sample 6" src="../audio/s13-noisy-vocoder.wav"></audio></td>
+<td><audio controls preload="none" aria-label="F5-TTS, sample 6" src="../audio/s13-noisy-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Cascade, sample 6" src="../audio/s13-noisy-cascade.wav"></audio></td>
+<td><audio controls preload="none" aria-label="IDEA-TTS, sample 6" src="../audio/s13-noisy-idea.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 6" src="../audio/s13-noisy-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 6" src="../audio/s13-noisy-NR.wav"></audio></td>
+</tr>
+</tbody></table></div>
+      </div>
+      <div class="group" id="reverb-only">
+        <h3 class="subsection-title" id="reverb-only-title">Reverberation-Only Prompts</h3>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="reverb-only-title">
+<table class="demo-table" aria-labelledby="reverb-only-title"><thead><tr><th scope="col">Text</th><th scope="col">Speaker Prompt</th><th scope="col">Environment Prompt</th><th scope="col">Ground Truth</th><th scope="col">Vocoder</th><th scope="col">F5-TTS</th><th scope="col">Cascade</th><th scope="col">IDEA-TTS</th><th scope="col">DAIEN-TTS-N</th><th scope="col">DAIEN-TTS-NR</th></tr></thead><tbody>
+<tr><td class="text-cell">The black dog is wearing a blue jacket and playing with a toy.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 1" src="../audio/s27-reverb-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 1" src="../audio/s27-reverb-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 1" src="../audio/s27-reverb-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Vocoder, sample 1" src="../audio/s27-reverb-vocoder.wav"></audio></td>
+<td><audio controls preload="none" aria-label="F5-TTS, sample 1" src="../audio/s27-reverb-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Cascade, sample 1" src="../audio/s27-reverb-cascade.wav"></audio></td>
+<td><audio controls preload="none" aria-label="IDEA-TTS, sample 1" src="../audio/s27-reverb-idea.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 1" src="../audio/s27-reverb-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 1" src="../audio/s27-reverb-NR.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">A sweaty drummer feels the music as he drums away.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 2" src="../audio/s10-reverb-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 2" src="../audio/s10-reverb-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 2" src="../audio/s10-reverb-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Vocoder, sample 2" src="../audio/s10-reverb-vocoder.wav"></audio></td>
+<td><audio controls preload="none" aria-label="F5-TTS, sample 2" src="../audio/s10-reverb-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Cascade, sample 2" src="../audio/s10-reverb-cascade.wav"></audio></td>
+<td><audio controls preload="none" aria-label="IDEA-TTS, sample 2" src="../audio/s10-reverb-idea.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 2" src="../audio/s10-reverb-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 2" src="../audio/s10-reverb-NR.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">A man with glasses and a beard shaves his beard with a shaver.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 3" src="../audio/s19-reverb-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 3" src="../audio/s19-reverb-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 3" src="../audio/s19-reverb-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Vocoder, sample 3" src="../audio/s19-reverb-vocoder.wav"></audio></td>
+<td><audio controls preload="none" aria-label="F5-TTS, sample 3" src="../audio/s19-reverb-F5.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Cascade, sample 3" src="../audio/s19-reverb-cascade.wav"></audio></td>
+<td><audio controls preload="none" aria-label="IDEA-TTS, sample 3" src="../audio/s19-reverb-idea.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 3" src="../audio/s19-reverb-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 3" src="../audio/s19-reverb-NR.wav"></audio></td>
+</tr>
+</tbody></table></div>
+      </div>
+    </div>
+  </section>
+  <hr class="divider">
+
+  <section class="demo-section" id="guidance">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Section IV</span>
+        <h2 class="section-title" id="guidance-title">TCFG Controllability</h2>
+        <p class="section-subtitle">The three guidance scales control speech, noise and reverberation, in that order. The main simulated experiments use 1 : 3 : 6.</p>
+      </div>
+      <div class="group" id="noise-guidance">
+        <h3 class="subsection-title" id="noise-guidance-title">Varying &alpha;<sub>noise</sub> &nbsp;(fixed &alpha;<sub>speech</sub>=1, &alpha;<sub>reverb</sub>=6)</h3>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="noise-guidance-title">
+<table class="demo-table" aria-labelledby="noise-guidance-title"><thead><tr><th scope="col">Text</th><th scope="col">Speaker Prompt</th><th scope="col">Environment Prompt</th><th scope="col">Ground Truth</th><th scope="col">1 : 0 : 6</th><th scope="col">1 : 3 : 6</th><th scope="col">1 : 6 : 6</th><th scope="col">1 : 9 : 6</th></tr></thead><tbody>
+<tr><td class="text-cell">The area was swirling in dust so intense that it hid the moon from view.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 1" src="../audio/a24-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 1" src="../audio/a24-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 1" src="../audio/a24-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 0 : 6, sample 1" src="../audio/a24-n0r6.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 3 : 6, sample 1" src="../audio/a24-n3r6.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 6 : 6, sample 1" src="../audio/a24-n6r6.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 9 : 6, sample 1" src="../audio/a24-n9r6.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">The forehead and throat are black; the back of the head is grey.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 2" src="../audio/a13-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 2" src="../audio/a13-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 2" src="../audio/a13-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 0 : 6, sample 2" src="../audio/a13-n0r6.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 3 : 6, sample 2" src="../audio/a13-n3r6.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 6 : 6, sample 2" src="../audio/a13-n6r6.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 9 : 6, sample 2" src="../audio/a13-n9r6.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">As they began to decorate the hallway, a silhouette appeared in the doorway.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 3" src="../audio/a17-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 3" src="../audio/a17-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 3" src="../audio/a17-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 0 : 6, sample 3" src="../audio/a17-n0r6.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 3 : 6, sample 3" src="../audio/a17-n3r6.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 6 : 6, sample 3" src="../audio/a17-n6r6.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 9 : 6, sample 3" src="../audio/a17-n9r6.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">The crown is conical, becoming a narrow rounded dome with age.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 4" src="../audio/a5-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 4" src="../audio/a5-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 4" src="../audio/a5-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 0 : 6, sample 4" src="../audio/a5-n0r6.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 3 : 6, sample 4" src="../audio/a5-n3r6.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 6 : 6, sample 4" src="../audio/a5-n6r6.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 9 : 6, sample 4" src="../audio/a5-n9r6.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">He also regularly attends events with the Royal Family.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 5" src="../audio/a12-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 5" src="../audio/a12-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 5" src="../audio/a12-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 0 : 6, sample 5" src="../audio/a12-n0r6.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 3 : 6, sample 5" src="../audio/a12-n3r6.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 6 : 6, sample 5" src="../audio/a12-n6r6.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 9 : 6, sample 5" src="../audio/a12-n9r6.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">I&#x27;m trying to explain to my mother how to get pictures off her phone.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 6" src="../audio/a23-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 6" src="../audio/a23-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 6" src="../audio/a23-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 0 : 6, sample 6" src="../audio/a23-n0r6.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 3 : 6, sample 6" src="../audio/a23-n3r6.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 6 : 6, sample 6" src="../audio/a23-n6r6.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 9 : 6, sample 6" src="../audio/a23-n9r6.wav"></audio></td>
+</tr>
+</tbody></table></div>
+      </div>
+      <div class="group" id="reverb-guidance">
+        <h3 class="subsection-title" id="reverb-guidance-title">Varying &alpha;<sub>reverb</sub> &nbsp;(fixed &alpha;<sub>speech</sub>=1, &alpha;<sub>noise</sub>=3)</h3>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="reverb-guidance-title">
+<table class="demo-table" aria-labelledby="reverb-guidance-title"><thead><tr><th scope="col">Text</th><th scope="col">Speaker Prompt</th><th scope="col">Environment Prompt</th><th scope="col">Ground Truth</th><th scope="col">1 : 3 : 0</th><th scope="col">1 : 3 : 3</th><th scope="col">1 : 3 : 6</th><th scope="col">1 : 3 : 9</th></tr></thead><tbody>
+<tr><td class="text-cell">The area was swirling in dust so intense that it hid the moon from view.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 1" src="../audio/a24-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 1" src="../audio/a24-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 1" src="../audio/a24-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 3 : 0, sample 1" src="../audio/a24-n3r0.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 3 : 3, sample 1" src="../audio/a24-n3r3.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 3 : 6, sample 1" src="../audio/a24-n3r6.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 3 : 9, sample 1" src="../audio/a24-n3r9.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">The forehead and throat are black; the back of the head is grey.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 2" src="../audio/a13-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 2" src="../audio/a13-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 2" src="../audio/a13-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 3 : 0, sample 2" src="../audio/a13-n3r0.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 3 : 3, sample 2" src="../audio/a13-n3r3.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 3 : 6, sample 2" src="../audio/a13-n3r6.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 3 : 9, sample 2" src="../audio/a13-n3r9.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">As they began to decorate the hallway, a silhouette appeared in the doorway.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 3" src="../audio/a17-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 3" src="../audio/a17-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 3" src="../audio/a17-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 3 : 0, sample 3" src="../audio/a17-n3r0.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 3 : 3, sample 3" src="../audio/a17-n3r3.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 3 : 6, sample 3" src="../audio/a17-n3r6.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 3 : 9, sample 3" src="../audio/a17-n3r9.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">The crown is conical, becoming a narrow rounded dome with age.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 4" src="../audio/a5-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 4" src="../audio/a5-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 4" src="../audio/a5-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 3 : 0, sample 4" src="../audio/a5-n3r0.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 3 : 3, sample 4" src="../audio/a5-n3r3.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 3 : 6, sample 4" src="../audio/a5-n3r6.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 3 : 9, sample 4" src="../audio/a5-n3r9.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">He also regularly attends events with the Royal Family.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 5" src="../audio/a12-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 5" src="../audio/a12-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 5" src="../audio/a12-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 3 : 0, sample 5" src="../audio/a12-n3r0.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 3 : 3, sample 5" src="../audio/a12-n3r3.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 3 : 6, sample 5" src="../audio/a12-n3r6.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 3 : 9, sample 5" src="../audio/a12-n3r9.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">I&#x27;m trying to explain to my mother how to get pictures off her phone.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 6" src="../audio/a23-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 6" src="../audio/a23-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Ground Truth, sample 6" src="../audio/a23-gt.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 3 : 0, sample 6" src="../audio/a23-n3r0.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 3 : 3, sample 6" src="../audio/a23-n3r3.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 3 : 6, sample 6" src="../audio/a23-n3r6.wav"></audio></td>
+<td><audio controls preload="none" aria-label="1 : 3 : 9, sample 6" src="../audio/a23-n3r9.wav"></audio></td>
+</tr>
+</tbody></table></div>
+      </div>
+    </div>
+  </section>
+  <hr class="divider">
+
+  <section class="demo-section" id="ablations">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Section V</span>
+        <h2 class="section-title" id="ablations-title">Ablation Studies</h2>
+        <p class="section-subtitle">Each comparison uses the same prompts and target sentence to isolate a training choice or a change in noise gain at inference.</p>
+      </div>
+      <div class="group" id="cross-speaker">
+        <h3 class="subsection-title" id="cross-speaker-title">(a) Cross-Speaker Conditioning</h3>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="cross-speaker-title">
+<table class="demo-table" aria-labelledby="cross-speaker-title"><thead><tr><th scope="col">Text</th><th scope="col">Speaker Prompt</th><th scope="col">Environment Prompt</th><th scope="col">DAIEN-TTS-NR<br>w/o cross-speaker</th><th scope="col">DAIEN-TTS-NR</th></tr></thead><tbody>
+<tr><td class="text-cell">The area was swirling in dust so intense that it hid the moon from view.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 1" src="../audio/a24-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 1" src="../audio/a24-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR w/o cross-speaker, sample 1" src="../audio/a24-same.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 1" src="../audio/a24-A.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">The forehead and throat are black; the back of the head is grey.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 2" src="../audio/a13-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 2" src="../audio/a13-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR w/o cross-speaker, sample 2" src="../audio/a13-same.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 2" src="../audio/a13-A.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">As they began to decorate the hallway, a silhouette appeared in the doorway.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 3" src="../audio/a17-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 3" src="../audio/a17-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR w/o cross-speaker, sample 3" src="../audio/a17-same.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 3" src="../audio/a17-A.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">The crown is conical, becoming a narrow rounded dome with age.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 4" src="../audio/a5-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 4" src="../audio/a5-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR w/o cross-speaker, sample 4" src="../audio/a5-same.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 4" src="../audio/a5-A.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">He also regularly attends events with the Royal Family.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 5" src="../audio/a12-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 5" src="../audio/a12-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR w/o cross-speaker, sample 5" src="../audio/a12-same.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 5" src="../audio/a12-A.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">I&#x27;m trying to explain to my mother how to get pictures off her phone.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 6" src="../audio/a23-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 6" src="../audio/a23-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR w/o cross-speaker, sample 6" src="../audio/a23-same.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 6" src="../audio/a23-A.wav"></audio></td>
+</tr>
+</tbody></table></div>
+      </div>
+      <div class="group" id="fine-tuning">
+        <h3 class="subsection-title" id="fine-tuning-title">(b) Fine-Tuning on Real-World Data</h3>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="fine-tuning-title">
+<table class="demo-table" aria-labelledby="fine-tuning-title"><thead><tr><th scope="col">Text</th><th scope="col">Speaker Prompt</th><th scope="col">Environment Prompt</th><th scope="col">DAIEN-TTS-N</th><th scope="col">Fine-tuned DAIEN-TTS-N</th><th scope="col">DAIEN-TTS-NR</th><th scope="col">DAIEN-TTS-FT</th></tr></thead><tbody>
+<tr><td class="text-cell">She found the door, but it was locked outside.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 1" src="../audio/t11-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 1" src="../audio/t11-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 1" src="../audio/t11-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Fine-tuned DAIEN-TTS-N, sample 1" src="../audio/t11-N-FT.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 1" src="../audio/t11-NR.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-FT, sample 1" src="../audio/t11-FT.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">&quot;Did anyone know that these proofs would be there?&quot;</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 2" src="../audio/t21-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 2" src="../audio/t21-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 2" src="../audio/t21-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Fine-tuned DAIEN-TTS-N, sample 2" src="../audio/t21-N-FT.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 2" src="../audio/t21-NR.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-FT, sample 2" src="../audio/t21-FT.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">Mother Carey played the dear old common metre tune, and the voices rang out in Whittier&#x27;s hymn.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 3" src="../audio/t7-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 3" src="../audio/t7-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 3" src="../audio/t7-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Fine-tuned DAIEN-TTS-N, sample 3" src="../audio/t7-N-FT.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 3" src="../audio/t7-NR.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-FT, sample 3" src="../audio/t7-FT.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">Alexandra lets you sleep late.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 4" src="../audio/t17-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 4" src="../audio/t17-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 4" src="../audio/t17-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Fine-tuned DAIEN-TTS-N, sample 4" src="../audio/t17-N-FT.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 4" src="../audio/t17-NR.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-FT, sample 4" src="../audio/t17-FT.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">A stranger, approaching it, could not help noticing the beauty and fruitfulness of the outlying fields.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 5" src="../audio/t13-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 5" src="../audio/t13-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 5" src="../audio/t13-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Fine-tuned DAIEN-TTS-N, sample 5" src="../audio/t13-N-FT.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 5" src="../audio/t13-NR.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-FT, sample 5" src="../audio/t13-FT.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">The ballet began; the effect was more than beautiful.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 6" src="../audio/t22-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 6" src="../audio/t22-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-N, sample 6" src="../audio/t22-N.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Fine-tuned DAIEN-TTS-N, sample 6" src="../audio/t22-N-FT.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 6" src="../audio/t22-NR.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-FT, sample 6" src="../audio/t22-FT.wav"></audio></td>
+</tr>
+</tbody></table></div>
+      </div>
+      <div class="group" id="snr-adaptation">
+        <h3 class="subsection-title" id="snr-adaptation-title">(c) SNR Adaptation</h3>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="snr-adaptation-title">
+<table class="demo-table" aria-labelledby="snr-adaptation-title"><thead><tr><th scope="col">Text</th><th scope="col">Speaker Prompt</th><th scope="col">Environment Prompt</th><th scope="col">DAIEN-TTS-NR<br>w/o SNR adaptation</th><th scope="col">DAIEN-TTS-NR</th></tr></thead><tbody>
+<tr><td class="text-cell">The area was swirling in dust so intense that it hid the moon from view.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 1" src="../audio/a24-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 1" src="../audio/a24-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR w/o SNR adaptation, sample 1" src="../audio/a24-off.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 1" src="../audio/a24-A.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">The forehead and throat are black; the back of the head is grey.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 2" src="../audio/a13-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 2" src="../audio/a13-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR w/o SNR adaptation, sample 2" src="../audio/a13-off.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 2" src="../audio/a13-A.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">As they began to decorate the hallway, a silhouette appeared in the doorway.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 3" src="../audio/a17-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 3" src="../audio/a17-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR w/o SNR adaptation, sample 3" src="../audio/a17-off.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 3" src="../audio/a17-A.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">The crown is conical, becoming a narrow rounded dome with age.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 4" src="../audio/a5-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 4" src="../audio/a5-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR w/o SNR adaptation, sample 4" src="../audio/a5-off.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 4" src="../audio/a5-A.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">He also regularly attends events with the Royal Family.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 5" src="../audio/a12-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 5" src="../audio/a12-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR w/o SNR adaptation, sample 5" src="../audio/a12-off.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 5" src="../audio/a12-A.wav"></audio></td>
+</tr>
+<tr><td class="text-cell">I&#x27;m trying to explain to my mother how to get pictures off her phone.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 6" src="../audio/a23-speaker.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 6" src="../audio/a23-environment.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR w/o SNR adaptation, sample 6" src="../audio/a23-off.wav"></audio></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-NR, sample 6" src="../audio/a23-A.wav"></audio></td>
+</tr>
+</tbody></table></div>
+      </div>
+    </div>
+  </section>
+  <hr class="divider">
+
+  <section class="demo-section" id="short-prompt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Supplementary Examples</span>
+        <h2 class="section-title" id="short-prompt-examples-title">Generating Longer Speech from Short Environment Prompts</h2>
+        <p class="section-subtitle">Each environment prompt lasts less than three seconds. Listen for the music in the first example and the rise and fall of crowd noise in the second, especially during pauses near the end of each sentence.</p>
+      </div>
+      <div class="group" id="short-prompt-examples">
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="short-prompt-examples-title">
+<table class="demo-table" aria-labelledby="short-prompt-examples-title"><thead><tr><th scope="col">Text</th><th scope="col">Speaker Prompt</th><th scope="col">Environment Prompt</th><th scope="col">DAIEN-TTS-FT</th></tr></thead><tbody>
+<tr><td class="text-cell"><span class="cue">Sample 38 · Background music</span>They found an engine somewhat loose in the bearings, and there followed remarks which would not look well in print.</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 38" src="../audio/short-38-speaker.wav"></audio><span class="measurement">2.58 s</span></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 38" src="../audio/short-38-env.wav"></audio><span class="measurement">2.43 s</span></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-FT, sample 38" src="../audio/short-38-out.wav"></audio><span class="measurement">7.93 s · 3.27× the prompt duration</span></td>
+</tr>
+<tr><td class="text-cell"><span class="cue">Sample 489 · Crowd noise</span>And what hope had there been, what reasonable expectation, that the system should have been allowed fair play?</td>
+<td><audio controls preload="none" aria-label="Speaker Prompt, sample 489" src="../audio/short-489-speaker.wav"></audio><span class="measurement">2.55 s</span></td>
+<td><audio controls preload="none" aria-label="Environment Prompt, sample 489" src="../audio/short-489-env.wav"></audio><span class="measurement">2.74 s</span></td>
+<td><audio controls preload="none" aria-label="DAIEN-TTS-FT, sample 489" src="../audio/short-489-out.wav"></audio><span class="measurement">9.49 s · 3.47× the prompt duration</span></td>
+</tr>
+</tbody></table></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">DAIEN-TTS &nbsp;·&nbsp; Demo Page</div>
+</footer>
+</body>
+</html>
